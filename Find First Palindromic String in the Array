@@ -1,0 +1,17 @@
+int isPalindrome(char *temp, int k) {
+    int start = 0, end = k - 1;
+    while (start < end) {
+        if (temp[start++] != temp[end--])
+            return 0;
+    }
+    return 1;
+}
+
+char* firstPalindrome(char** words, int wordsSize) {
+    for (int i = 0; i < wordsSize; i++) {
+        int l = strlen(words[i]);
+        if (isPalindrome(words[i], l))
+            return words[i];
+    }
+    return "\0";
+}
